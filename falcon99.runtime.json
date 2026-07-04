@@ -1,0 +1,143 @@
+{
+  "app_id": "5bc8e4e4-8f05-4529-9e21-24294e976927",
+  "build_id": "6bcb9781-f2a5-4936-a3e8-32384b57c4a3",
+  "metadata": {
+    "capability": {
+      "app_kind": "web-static",
+      "build_allowed": true,
+      "capability": {
+        "app_kind": "web-static",
+        "build_allowed": true,
+        "build_command": null,
+        "dependency_files": [
+          "index.html"
+        ],
+        "docker_base_image": "nginx:stable-alpine or Falcon99 managed static base",
+        "framework": null,
+        "health_command": "curl -fsS http://127.0.0.1:${PORT:-8080}/",
+        "image_pull_policy": "prefer-local-cache-then-pull",
+        "key": "static-web",
+        "language": "html/css/javascript",
+        "maturity": "ready",
+        "package_manager": "none",
+        "platform": "linux-container",
+        "preferred_adapter": "static-web",
+        "promotion_status": "supported",
+        "reason": "Simple deterministic static web runtime contract.",
+        "required_agents": [
+          "Runtime Detection Agent",
+          "Container Agent",
+          "Security Agent",
+          "Test Agent"
+        ],
+        "run_command": "static server on HOST=0.0.0.0",
+        "runtime": "static-server",
+        "status": "supported",
+        "system_packages": [],
+        "test_command": "test -s index.html"
+      },
+      "capability_gap": null,
+      "framework": null,
+      "ok": true,
+      "platform": null,
+      "query": "static-web",
+      "runtime": null,
+      "safety_rule": "Known capabilities can build only through Falcon99 API, Git, Docker sandbox, security scan, repair policy, and truth gates.",
+      "status": "supported"
+    },
+    "code_generation": {
+      "app": {
+        "description": "Static HTML page with flashing 'Hello World' text on a funky yellow background",
+        "name": "HelloWorldStaticPage"
+      },
+      "attempts": 1,
+      "build_failure_repair": null,
+      "provider": {
+        "model": "gpt-4o",
+        "provider": "openai-compatible"
+      },
+      "repair_loop_used": false,
+      "runtime_contract": {
+        "entrypoint": "index.html",
+        "health_path": null
+      },
+      "tests": {
+        "notes": "Open index.html in a web browser to ensure the background is yellow and the 'Hello World' text flashes."
+      }
+    },
+    "neutral_prompt": true,
+    "orchestrator_run_id": "aef23cae-45cc-4e06-9756-228b92d36f48",
+    "resolver": {
+      "build_allowed": true,
+      "capability": {
+        "app_kind": "web-static",
+        "build_allowed": true,
+        "build_command": null,
+        "dependency_files": [
+          "index.html"
+        ],
+        "docker_base_image": "nginx:stable-alpine or Falcon99 managed static base",
+        "framework": null,
+        "health_command": "curl -fsS http://127.0.0.1:${PORT:-8080}/",
+        "image_pull_policy": "prefer-local-cache-then-pull",
+        "key": "static-web",
+        "language": "html/css/javascript",
+        "maturity": "ready",
+        "package_manager": "none",
+        "platform": "linux-container",
+        "preferred_adapter": "static-web",
+        "promotion_status": "supported",
+        "reason": "Simple deterministic static web runtime contract.",
+        "required_agents": [
+          "Runtime Detection Agent",
+          "Container Agent",
+          "Security Agent",
+          "Test Agent"
+        ],
+        "run_command": "static server on HOST=0.0.0.0",
+        "runtime": "static-server",
+        "status": "supported",
+        "system_packages": [],
+        "test_command": "test -s index.html"
+      },
+      "decision_id": "cd755d78-2f2b-4cbf-b0df-5c60a8a25292",
+      "docker_image_decision": {
+        "digest_pinning_required_before_public_release": true,
+        "docker_base_image": "nginx:stable-alpine or Falcon99 managed static base",
+        "host_install_allowed": false,
+        "image_pull_policy": "prefer-local-cache-then-pull",
+        "install_location": "generated app container only"
+      },
+      "ok": true,
+      "package_decision": {
+        "dependency_files_found": [
+          "index.html"
+        ],
+        "install_command": "no dependency install required",
+        "install_location": "generated app container only",
+        "package_manager": "none",
+        "version_pinning_required": true
+      },
+      "security_decision": {
+        "container_scan_required": true,
+        "dependency_scan_required": true,
+        "host_access_allowed": false,
+        "secret_scan_required": true
+      },
+      "status": "resolved"
+    },
+    "user_prompt": "build a static html file with hello world with funky yellow background also make hello world flash"
+  },
+  "runtime_adapter": {
+    "app_kind": "web-static",
+    "description": "Static website runtime served on HOST=0.0.0.0.",
+    "dockerfile": "FROM falcon99-app:stage1-core\nENTRYPOINT []\nWORKDIR /generated-app\nCOPY . .\nENV HOST=0.0.0.0\nENV PORT=8080\nEXPOSE 8080\nCMD [\"/bin/bash\", \"-lc\", \"/opt/falcon99-venv/bin/python -m http.server ${PORT:-8080} --bind ${HOST:-0.0.0.0} --directory .\"]\n",
+    "health_path": "/",
+    "internal_port": 8080,
+    "language": "html",
+    "name": "static-web",
+    "required_files": [
+      "index.html"
+    ]
+  }
+}
