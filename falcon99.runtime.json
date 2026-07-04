@@ -1,0 +1,143 @@
+{
+  "app_id": "d8269d9a-0316-4fea-a91a-ce1f3e69503d",
+  "build_id": "1da85a76-0fd8-4a57-9b65-a9fbd637814d",
+  "metadata": {
+    "capability": {
+      "app_kind": "web-static",
+      "build_allowed": true,
+      "capability": {
+        "app_kind": "web-static",
+        "build_allowed": true,
+        "build_command": null,
+        "dependency_files": [
+          "index.html"
+        ],
+        "docker_base_image": "nginx:stable-alpine or Falcon99 managed static base",
+        "framework": null,
+        "health_command": "curl -fsS http://127.0.0.1:${PORT:-8080}/",
+        "image_pull_policy": "prefer-local-cache-then-pull",
+        "key": "static-web",
+        "language": "html/css/javascript",
+        "maturity": "ready",
+        "package_manager": "none",
+        "platform": "linux-container",
+        "preferred_adapter": "static-web",
+        "promotion_status": "supported",
+        "reason": "Simple deterministic static web runtime contract.",
+        "required_agents": [
+          "Runtime Detection Agent",
+          "Container Agent",
+          "Security Agent",
+          "Test Agent"
+        ],
+        "run_command": "static server on HOST=0.0.0.0",
+        "runtime": "static-server",
+        "status": "supported",
+        "system_packages": [],
+        "test_command": "test -s index.html"
+      },
+      "capability_gap": null,
+      "framework": null,
+      "ok": true,
+      "platform": null,
+      "query": "static-web",
+      "runtime": null,
+      "safety_rule": "Known capabilities can build only through Falcon99 API, Git, Docker sandbox, security scan, repair policy, and truth gates.",
+      "status": "supported"
+    },
+    "code_generation": {
+      "app": {
+        "description": "A simple static webpage with a dark green background, a centered heading, and a paragraph.",
+        "name": "Incremental Ledger Test Page"
+      },
+      "attempts": 1,
+      "build_failure_repair": null,
+      "provider": {
+        "model": "gpt-4o",
+        "provider": "openai-compatible"
+      },
+      "repair_loop_used": false,
+      "runtime_contract": {
+        "entrypoint": "index.html",
+        "health_path": "/"
+      },
+      "tests": {
+        "notes": "To validate the generated app, serve the index.html file using a static server and access it via a web browser. Ensure the background is dark green, the heading is centered, and the paragraph is displayed correctly."
+      }
+    },
+    "neutral_prompt": true,
+    "orchestrator_run_id": "3182108a-2617-4467-aed0-aeefec4ee11b",
+    "resolver": {
+      "build_allowed": true,
+      "capability": {
+        "app_kind": "web-static",
+        "build_allowed": true,
+        "build_command": null,
+        "dependency_files": [
+          "index.html"
+        ],
+        "docker_base_image": "nginx:stable-alpine or Falcon99 managed static base",
+        "framework": null,
+        "health_command": "curl -fsS http://127.0.0.1:${PORT:-8080}/",
+        "image_pull_policy": "prefer-local-cache-then-pull",
+        "key": "static-web",
+        "language": "html/css/javascript",
+        "maturity": "ready",
+        "package_manager": "none",
+        "platform": "linux-container",
+        "preferred_adapter": "static-web",
+        "promotion_status": "supported",
+        "reason": "Simple deterministic static web runtime contract.",
+        "required_agents": [
+          "Runtime Detection Agent",
+          "Container Agent",
+          "Security Agent",
+          "Test Agent"
+        ],
+        "run_command": "static server on HOST=0.0.0.0",
+        "runtime": "static-server",
+        "status": "supported",
+        "system_packages": [],
+        "test_command": "test -s index.html"
+      },
+      "decision_id": "4b8515f2-7a77-491f-8fad-64d722fde2f0",
+      "docker_image_decision": {
+        "digest_pinning_required_before_public_release": true,
+        "docker_base_image": "nginx:stable-alpine or Falcon99 managed static base",
+        "host_install_allowed": false,
+        "image_pull_policy": "prefer-local-cache-then-pull",
+        "install_location": "generated app container only"
+      },
+      "ok": true,
+      "package_decision": {
+        "dependency_files_found": [
+          "index.html"
+        ],
+        "install_command": "no dependency install required",
+        "install_location": "generated app container only",
+        "package_manager": "none",
+        "version_pinning_required": true
+      },
+      "security_decision": {
+        "container_scan_required": true,
+        "dependency_scan_required": true,
+        "host_access_allowed": false,
+        "secret_scan_required": true
+      },
+      "status": "resolved"
+    },
+    "user_prompt": "Build a simple static webpage with a dark green background, a centered heading \"Incremental Ledger Test\", and a paragraph \"Baseline revision\". Keep it simple and deploy it."
+  },
+  "runtime_adapter": {
+    "app_kind": "web-static",
+    "description": "Static website runtime served on HOST=0.0.0.0.",
+    "dockerfile": "FROM falcon99-app:stage1-core\nENTRYPOINT []\nWORKDIR /generated-app\nCOPY . .\nENV HOST=0.0.0.0\nENV PORT=8080\nEXPOSE 8080\nCMD [\"/bin/bash\", \"-lc\", \"/opt/falcon99-venv/bin/python -m http.server ${PORT:-8080} --bind ${HOST:-0.0.0.0} --directory .\"]\n",
+    "health_path": "/",
+    "internal_port": 8080,
+    "language": "html",
+    "name": "static-web",
+    "required_files": [
+      "index.html"
+    ]
+  }
+}
