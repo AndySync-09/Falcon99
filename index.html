@@ -11,10 +11,19 @@
             align-items: center;
             height: 100vh;
             margin: 0;
-            background-color: red;
+            background-color: yellow;
             color: white;
             font-family: Arial, sans-serif;
             font-size: 2em;
+            animation: zoomInOut 3s infinite;
+        }
+        @keyframes zoomInOut {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
         }
     </style>
 </head>
